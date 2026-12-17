@@ -2,6 +2,19 @@
 
 Each release is one commit exported from the private development repository.
 
+## v0.1.1 (2026-12-17)
+
+Documentation only; the code is unchanged.
+
+- README: a short paragraph on why the project exists.
+- Survey numbers corrected after an independent audit. The two survey runs produced 28 and 9
+  candidates on different stars, 37 in total; v0.1 said 35, the count in that week's vetting
+  summary. The README now explains how the two runs split the 1,050 stars: the first run
+  searched 41 stars before its worker pool crashed, and the cloud run had taken the 1,020 stars
+  the first run had not reached.
+- Cloud cost restated from the run log: 104 minutes of computing, well under one euro. The
+  earlier figure of EUR 0.35 had no record behind it.
+
 ## v0.1 (2026-12-17)
 
 First public release.

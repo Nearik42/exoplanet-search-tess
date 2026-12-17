@@ -35,16 +35,19 @@ stars in TESS light curves.
   - TLS uses `multiprocessing.Pool` internally, and the inter-process overhead dominates.
   - Fix: parallelise across stars instead. Eight separate processes, one star each.
   - Result: 16 seconds for five stars, against more than 35 minutes with TLS threading.
-- Production run: 1,020 stars in 100 minutes for EUR 0.35.
+- Production run: 1,020 stars in 104 minutes of computing, well under one euro.
 
 ## Week 1 results
 
-35 candidates, all false positives.
+37 candidates on 37 different stars, none confirmed as a planet.
 
-| Source | Stars | Candidates | Real planets |
+| Source | Stars searched | Candidates | Real planets |
 |---|---|---|---|
-| Development server (v4) | 1,050 | 28 | 0 |
-| Cloud run (v5) | 1,020 | 9 | 0 |
+| Development server (v4) | 41 of 1,050, then the worker pool crashed | 28 | 0 |
+| Cloud run (v5) | 1,020, the stars the first run had not reached | 9 | 0 |
+
+The notes of that week said 35 candidates, because the vetting summary counted only 26 of the
+28 from the first run.
 
 Why: M-dwarf stars are very active.
 - Stellar rotation creates periodic signals that BLS and TLS detect as transits.
@@ -101,7 +104,7 @@ Added for this release. The test recovered 4 of 639 valid injections (0.6 %):
 - No planet of up to two Earth radii was recovered at any period. The four recoveries were
   three-Earth-radius planets at five days.
 
-The survey above was therefore far less sensitive than assumed, and its 35 false positives say
+The survey above was therefore far less sensitive than assumed, and its 37 unconfirmed candidates say
 little about the planets that may be in the data. The next weeks went into fixing the worker
 (see `scripts/star_worker_v8.py` and [LESSONS_LEARNED.md](LESSONS_LEARNED.md)). Later the
 project moved to a stricter setup with preregistered experiments, described in the

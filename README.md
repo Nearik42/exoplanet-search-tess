@@ -1,5 +1,7 @@
 # Exoplanet search in TESS data
 
+**Why this project.** I use research on open data to practise end-to-end automation in fields I had no background in. Astrophysics was one of them. The aim was not a discovery at any price but a complete pipeline: from the literature and the public archive to a search on rented compute, calibration, independent review and a documented result, including the negative ones.
+
 A search for planets outside the solar system, around small, cool stars (M dwarfs). The
 method looks for the slight, regular dimming of a star when a planet passes in front of it
 (a transit), in public light curves from NASA's TESS space telescope.
@@ -19,20 +21,28 @@ a gate that checks for credentials, host details, internal names and file sizes 
 anything is committed. Each release is one commit with a tag and an entry in
 [CHANGELOG.md](CHANGELOG.md).
 
-Release v0.1 contains the March 2026 survey pipeline. Code from the later stages described
+The current release contains the March 2026 survey pipeline. Code from the later stages described
 below is not part of this release.
 
 ## Result
 
 | Stage | When | Scope | Outcome |
 |---|---|---|---|
-| Blind BLS + TLS survey | March 2026 | 1,050 M dwarfs, TESS magnitude 8 to 11 | 35 candidates, all false positives |
+| Blind BLS + TLS survey | March 2026 | 1,050 M dwarfs, TESS magnitude 8 to 11 | 37 candidates, no confirmed planet |
 | Injection-recovery test | March 2026 | 720 synthetic transits in real light curves | 4 of 639 valid injections recovered (0.6 %) |
 | Vetting classifier | April to July 2026 | Planets against eclipsing binaries, real TESS holdout | Best recall at 95 % precision 0.52 and ROC-AUC 0.94, below the preset bar of 0.75 and 0.97 |
 | Second transits of single-transit events | October and November 2026 | About 100 fainter stars with one published transit | No confirmed planet; analysis ongoing |
 
-**Survey.** The 35 candidates were stellar rotation and spots (about 40 %), one-day aliases
-from the spacecraft (20 %), other sinusoidal variability (15 %) and noise (25 %).
+**Survey.** The survey ran in two parts. A first run on the development server (pipeline v4)
+searched 41 stars in 26.5 hours and found 28 candidates; then its worker pool crashed, and the
+other 1,009 stars were logged as errors without being searched. A cloud run (v5), started while
+the first run was still going, had taken the 1,020 stars that run had not yet reached, so the
+two runs together covered all 1,050 stars, apart from 61 on which the cloud run timed out. The
+cloud run found 9 candidates, none on the same star as the first 28: 37 candidates in total.
+Release v0.1 said 35, the count in that week's vetting summary, which included only 26 of the
+first 28. The vetting found no planet, and a visual check of the 13 strongest candidates showed
+no transit: they were stellar rotation and spots (about 40 %), one-day aliases from the
+spacecraft (20 %), other sinusoidal variability (15 %) and noise (25 %).
 
 **Calibration.** The injection test showed that the survey could not have found most real
 planets. 58 % of the runs timed out on stars with many sectors, the alias filter rejected real
@@ -98,7 +108,8 @@ TESS light curve -> flare masking -> detrending -> BLS pre-screen -> TLS search
 
 One finding from the survey runs: the TLS library's own multiprocessing gave no speed-up on
 cloud servers. Running one single-threaded process per star was about ten times faster. The
-survey of 1,020 stars took 100 minutes on one eight-core server for EUR 0.35.
+cloud run over 1,020 stars took 104 minutes of computing on one rented eight-core server
+(about EUR 0.14 per hour), well under one euro including setup.
 
 ### Figures
 

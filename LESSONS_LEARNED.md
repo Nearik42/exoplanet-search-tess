@@ -24,7 +24,7 @@ release.
 - **Fix:** a phase-fold check and a shape test after the SDE detection.
 
 ### M-dwarf false positives (2026-03-19)
-- 35 candidates from 1,050 stars, all false positives.
+- 37 candidates from 1,050 stars, none confirmed as a planet.
 - Breakdown: rotation and flares (40 %), one-day aliases (20 %), sinusoidal variability (15 %),
   noise (25 %).
 - Occurrence rates suggested six to eight detectable planets in the sample, below the
@@ -70,7 +70,7 @@ release.
 - Rule: for any new test or algorithm, plan the parallelisation first.
 
 ### Many false positives do not mean the pipeline is broken (2026-03-19)
-- 35 false-positive candidates mean that detection works and classification does not, yet.
+- 37 candidates without a confirmed planet mean that detection works and classification does not, yet.
 - Real planets are more likely to sit at lower SDE values.
 
 ### Oversampling factor: 0.5 is the floor (2026-03-21)
