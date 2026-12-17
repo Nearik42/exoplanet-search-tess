@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+astropy>=6.0
+transitleastsquares>=1.0
+wotan>=1.4
+matplotlib>=3.8
